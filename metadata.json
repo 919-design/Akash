@@ -1,0 +1,6 @@
+{
+  "name": "AgentForge AI",
+  "description": "Full-stack AI agent builder platform to create, test, and orchestrate autonomous agents and multi-agent workflows with tool execution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

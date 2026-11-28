@@ -1,0 +1,58 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // User profile document
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidId(userId);
+      allow delete: if false;
+
+      // Agents subcollection
+      match /agents/{agentId} {
+        allow read, write: if isOwner(userId) && isValidId(agentId);
+      }
+
+      // Workflows subcollection
+      match /workflows/{workflowId} {
+        allow read, write: if isOwner(userId) && isValidId(workflowId);
+      }
+
+      // Executions subcollection
+      match /executions/{executionId} {
+        allow read, write: if isOwner(userId) && isValidId(executionId);
+      }
+
+      // Tools subcollection
+      match /tools/{toolId} {
+        allow read, write: if isOwner(userId) && isValidId(toolId);
+      }
+
+      // Knowledge subcollection
+      match /knowledge/{knowledgeId} {
+        allow read, write: if isOwner(userId) && isValidId(knowledgeId);
+      }
+
+      // Settings subcollection
+      match /settings/{settingId} {
+        allow read, write: if isOwner(userId) && isValidId(settingId);
+      }
+    }
+  }
+}

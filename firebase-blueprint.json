@@ -1,0 +1,159 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Agent": {
+      "title": "Agent",
+      "description": "Autonomous AI agent configuration",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "avatar": { "type": "string" },
+        "model": { "type": "string" },
+        "systemPrompt": { "type": "string", "maxLength": 5000 },
+        "objective": { "type": "string", "maxLength": 1000 },
+        "personality": { "type": "string", "maxLength": 500 },
+        "reasoningLevel": { "type": "string" },
+        "maxSteps": { "type": "number" },
+        "maxExecutionTime": { "type": "number" },
+        "toolIds": { "type": "array" },
+        "knowledgeSources": { "type": "array" },
+        "memoryEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "name", "model"]
+    },
+    "Workflow": {
+      "title": "Workflow",
+      "description": "Visual multi-agent and tool automation workflow",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 500 },
+        "nodes": { "type": "array" },
+        "edges": { "type": "array" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "name"]
+    },
+    "ExecutionRecord": {
+      "title": "ExecutionRecord",
+      "description": "Execution run record for an agent or workflow",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "agentId": { "type": "string" },
+        "workflowId": { "type": "string" },
+        "taskPrompt": { "type": "string", "maxLength": 5000 },
+        "status": { "type": "string" },
+        "steps": { "type": "number" },
+        "timeline": { "type": "array" },
+        "toolCalls": { "type": "array" },
+        "finalOutput": { "type": "string" },
+        "error": { "type": "string" },
+        "durationMs": { "type": "number" },
+        "tokenUsage": { "type": "object" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "status", "createdAt"]
+    },
+    "ToolConfig": {
+      "title": "ToolConfig",
+      "description": "User specific tool configurations and credentials status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "toolKey": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "enabled": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "toolKey", "enabled"]
+    },
+    "KnowledgeDoc": {
+      "title": "KnowledgeDoc",
+      "description": "Document metadata and indexed chunks for knowledge retrieval",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "agentId": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "fileName": { "type": "string" },
+        "fileType": { "type": "string" },
+        "size": { "type": "number" },
+        "snippet": { "type": "string", "maxLength": 10000 },
+        "wordCount": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "title", "snippet"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "User profile and preferences",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "defaultModel": { "type": "string" },
+        "maxConcurrentExecutions": { "type": "number" },
+        "theme": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profile document"
+    },
+    "/users/{userId}/agents/{agentId}": {
+      "schema": { "$ref": "#/entities/Agent" },
+      "description": "User configured autonomous agents"
+    },
+    "/users/{userId}/workflows/{workflowId}": {
+      "schema": { "$ref": "#/entities/Workflow" },
+      "description": "User automation workflows"
+    },
+    "/users/{userId}/executions/{executionId}": {
+      "schema": { "$ref": "#/entities/ExecutionRecord" },
+      "description": "Agent and workflow execution history logs"
+    },
+    "/users/{userId}/tools/{toolId}": {
+      "schema": { "$ref": "#/entities/ToolConfig" },
+      "description": "Tool toggles and permission configurations"
+    },
+    "/users/{userId}/knowledge/{knowledgeId}": {
+      "schema": { "$ref": "#/entities/KnowledgeDoc" },
+      "description": "Knowledge base documents and chunks"
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "User settings"
+    }
+  }
+}
